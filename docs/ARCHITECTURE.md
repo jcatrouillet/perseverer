@@ -486,8 +486,9 @@ Long Settings-page operations (sync now, rebuild, bulk import) run as FastAPI ba
 the `api` container and are polled through the `ingest_run` table. The bulk import's `.zip` is the
 raw request body, streamed to `/data/tmp/uploads` as it arrives: a multipart upload would be
 spooled to the container's RAM-backed `/tmp` first, and a full Garmin export is several GB. The
-frontend's nginx lifts its 1 MB body limit for that one route to `PERSEVERER_MAX_UPLOAD_MB` and
-streams it through unbuffered.
+frontend's nginx lifts its body limit for that one route to `PERSEVERER_MAX_UPLOAD_MB` and
+streams it through unbuffered. The rest of `/api/` accepts 20 MB (nginx's 1 MB default would reject
+activity photos, which the API limits to 15 MB).
 
 ## Notifications and sharing
 

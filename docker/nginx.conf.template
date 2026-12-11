@@ -32,6 +32,10 @@ server {
     location /api/ {
         proxy_pass http://host.containers.internal:${PERSEVERER_HOST_API_PORT};
         proxy_set_header Host $host;
+        # nginx's 1 MB default rejects an ordinary phone photo (activity photos, which the API
+        # limits to 15 MB) or a large workout file before it reaches the API. Room for the
+        # multipart overhead on top of the API's own limit, which answers with a readable error.
+        client_max_body_size 20m;
     }
 
     # The Settings bulk import: a whole Garmin/Strava export .zip as the request body, often
